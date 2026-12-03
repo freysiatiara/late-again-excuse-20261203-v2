@@ -24,6 +24,9 @@ def resolve_output():
 
 
 def main():
+    if not 1 <= len(LINE) <= 140:
+        sys.stderr.write("entry line must be 1-140 chars, got %d\n" % len(LINE))
+        return 1
     target = resolve_output()
     parent = os.path.dirname(target)
     if parent:
